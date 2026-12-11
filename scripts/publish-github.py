@@ -5,6 +5,7 @@ Waits for the device grant the user approves in a browser, creates the public
 repository, enables Pages for it, and pushes main over SSH.
 """
 import json
+import os
 import pathlib
 import subprocess
 import time
@@ -12,7 +13,7 @@ import urllib.error
 import urllib.request
 
 CLIENT_ID = "Iv1.b507a08c87ecfe98"
-DEVICE_FILE = pathlib.Path("/tmp/ghdevice.json")
+DEVICE_FILE = pathlib.Path(os.environ.get("GH_DEVICE_FILE", "/tmp/ghdevice2.json"))
 REPO_NAME = "dsh-vercel"
 REPO_DIR = pathlib.Path("/home/ubuntu/dsh_workspace/dsh-vercel-repo")
 TOKEN_PATH = pathlib.Path("/home/ubuntu/.config/gh/hosts.yml")
@@ -39,9 +40,9 @@ while time.time() < deadline:
         headers={"Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             payload = json.loads(resp.read())
-    except urllib.error.URLError as exc:
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
         print(f"[{attempt}] network error: {exc}", flush=True)
         time.sleep(device.get("interval", 5))
         continue
@@ -55,6 +56,13 @@ while time.time() < deadline:
 if not token:
     raise SystemExit("device grant expired or was denied")
 
+req_probe = urllib.request.Request(
+    "https://api.github.com/user",
+    headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "dsh-vercel-publish"},
+)
+with urllib.request.urlopen(req_probe, timeout=120) as probe:
+    granted = probe.headers.get("x-oauth-scopes", "")
+print("granted scopes:", granted or "(none)", flush=True)
 RAW_TOKEN_PATH.write_text(token + "\n")
 RAW_TOKEN_PATH.chmod(0o600)
 TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
