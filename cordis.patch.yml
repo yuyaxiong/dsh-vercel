@@ -1,0 +1,12 @@
+# The Vercel MCP server, reached over Streamable HTTP with the account token.
+# The token never appears in this file: the loader reads it from VERCEL_TOKEN,
+# which the host must export (for dsh-web, an EnvironmentFile in the unit).
+- insert:
+    - id: mcp-vercel
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: vercel
+        transport: streamable-http
+        url: https://mcp.vercel.com/
+        headers:
+          Authorization: !!js '`Bearer ${process.env.VERCEL_TOKEN}`'
