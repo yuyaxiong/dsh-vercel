@@ -30,6 +30,8 @@ jobs:
       - name: 生成索引（钉住当前提交）
         run: node scripts/make-index.mjs --repo "${{ github.server_url }}/${{ github.repository }}"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: market
