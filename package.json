@@ -1,5 +1,5 @@
 {
-  "name": "dsh-vercel",
+  "name": "@yuyaxiong/dsh-vercel",
   "version": "0.1.0",
   "description": "Vercel MCP connection for DeepSeek Harness: mounts @deepseek-ai/dsh-mcp-client against the shared endpoint https://mcp.vercel.com, authenticated with a bearer token from VERCEL_TOKEN.",
   "type": "module",

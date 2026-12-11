@@ -1,7 +1,7 @@
 {
   "format": 1,
   "title": {
-    "en": "dsh-vercel",
+    "en": "@yuyaxiong/dsh-vercel",
     "zh": "DSH 的 Vercel 连接"
   },
   "description": {
@@ -43,7 +43,7 @@
   },
   "plugins": [
     {
-      "name": "dsh-vercel",
+      "name": "@yuyaxiong/dsh-vercel",
       "title": {
         "en": "Vercel",
         "zh": "Vercel"
@@ -81,11 +81,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796963300,
+          "publishTimestamp": 1796963326,
           "source": {
             "type": "git",
             "url": "https://github.com/yuyaxiong/dsh-vercel",
-            "commit": "b0a54a8807e6f85a6819ca0112b1f9813b11ebc4"
+            "commit": "15240cb86d73f03d60c7e0d64365b51c3fe0ec49"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
