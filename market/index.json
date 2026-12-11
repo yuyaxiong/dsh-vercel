@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "title": {
+    "en": "dsh-vercel",
+    "zh": "DSH 的 Vercel 连接"
+  },
+  "description": {
+    "en": "Vercel MCP connection for DeepSeek Harness: mounts @deepseek-ai/dsh-mcp-client against the shared endpoint https://mcp.vercel.com, authenticated with a bearer token from VERCEL_TOKEN.",
+    "zh": "把 DeepSeek Harness 接到 Vercel 官方 MCP 服务器：装上 @deepseek-ai/dsh-mcp-client，直连 https://mcp.vercel.com，令牌从环境变量读取，不进包。"
+  },
+  "metadata": {
+    "categories": {
+      "deployment": {
+        "title": {
+          "en": "Deployment",
+          "zh": "部署"
+        }
+      }
+    },
+    "labels": {
+      "bundle": {
+        "title": {
+          "en": "Bundle",
+          "zh": "组合包"
+        }
+      },
+      "local-only": {
+        "title": {
+          "en": "Local only",
+          "zh": "纯本地"
+        }
+      }
+    },
+    "sortKeys": {
+      "downloads": {
+        "title": {
+          "en": "Downloads",
+          "zh": "下载量"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-vercel",
+      "title": {
+        "en": "Vercel",
+        "zh": "Vercel"
+      },
+      "description": {
+        "en": "Connects DSH to the official Vercel MCP server at https://mcp.vercel.com. The model gains the Vercel tools as mcp__vercel__*: projects, deployments, runtime logs, analytics, domains, AI Gateway.",
+        "zh": "把 DSH 接到 Vercel 官方 MCP 服务器 https://mcp.vercel.com。模型获得 mcp__vercel__* 工具：项目、部署、运行日志、分析、域名、AI Gateway。"
+      },
+      "icon": "icon.svg",
+      "author": "yuyaxiong",
+      "homepage": "https://github.com/yuyaxiong/dsh-vercel",
+      "repository": {
+        "url": "https://github.com/yuyaxiong/dsh-vercel"
+      },
+      "metadata": {
+        "category": "deployment",
+        "keywords": [
+          "vercel",
+          "mcp",
+          "deploy",
+          "deployment",
+          "logs",
+          "analytics",
+          "部署",
+          "日志"
+        ],
+        "labels": [
+          "bundle",
+          "local-only"
+        ],
+        "sortKeys": {
+          "downloads": 0
+        }
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796963300,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yuyaxiong/dsh-vercel",
+            "commit": "b0a54a8807e6f85a6819ca0112b1f9813b11ebc4"
+          },
+          "engines": {
+            "dsh": "^0.2.2-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
